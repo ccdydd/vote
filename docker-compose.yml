@@ -1,0 +1,56 @@
+services:
+  vote-api:
+    build:
+      context: ./backend-springboot
+    container_name: vote-api
+    restart: unless-stopped
+    depends_on:
+      vote-db:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: jdbc:mysql://vote-db:3306/vote?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-vote_app}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-change_this_db_password}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-change_this_admin_token}
+      UPLOAD_DIR: /data/uploads
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+    ports:
+      - "${API_PORT:-8080}:8080"
+    volumes:
+      - vote_uploads:/data/uploads
+    networks:
+      - vote_private
+
+  vote-db:
+    image: mysql:8.4
+    container_name: vote-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: vote
+      MYSQL_USER: ${MYSQL_USER:-vote_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change_this_db_password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change_this_root_password}
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - vote_mysql:/var/lib/mysql
+    networks:
+      - vote_private
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    # 安全策略：数据库不映射 ports，只能被 vote-api 通过 Docker 内网访问。
+
+volumes:
+  vote_mysql:
+  vote_uploads:
+
+networks:
+  vote_private:
+    driver: bridge

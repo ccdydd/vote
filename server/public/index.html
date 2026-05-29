@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>投票后台管理</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Vote Admin</p>
+        <h1>投票后台管理</h1>
+      </div>
+      <button id="refreshBtn" class="ghost">刷新数据</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>新建投票</h2>
+          <span>发布后小程序展示最新启用且在时间范围内的投票</span>
+        </div>
+        <form id="createForm" class="form">
+          <label>
+            投票标题
+            <input name="title" required placeholder="例如：你更喜欢哪一个？">
+          </label>
+          <div class="grid">
+            <label>
+              选项 A 名称
+              <input name="optionAName" required placeholder="选项 A">
+            </label>
+            <label>
+              选项 B 名称
+              <input name="optionBName" required placeholder="选项 B">
+            </label>
+          </div>
+          <div class="grid">
+            <label>
+              选项 A 图片
+              <input name="optionAFile" type="file" accept="image/*">
+            </label>
+            <label>
+              选项 B 图片
+              <input name="optionBFile" type="file" accept="image/*">
+            </label>
+          </div>
+          <div class="grid">
+            <label>
+              开始时间
+              <input name="startTime" type="datetime-local">
+            </label>
+            <label>
+              结束时间
+              <input name="endTime" type="datetime-local">
+            </label>
+          </div>
+          <label class="switch">
+            <input name="enabled" type="checkbox" checked>
+            <span>启用此投票</span>
+          </label>
+          <button type="submit">发布投票</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>投票列表</h2>
+          <span id="summary">0 个投票</span>
+        </div>
+        <div id="topicList" class="topic-list"></div>
+      </section>
+    </main>
+
+    <div id="resultModal" class="modal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">Vote Result</p>
+            <h2 id="resultTitle">投票结果</h2>
+          </div>
+          <button id="closeResultBtn" class="ghost">关闭</button>
+        </div>
+        <div id="resultBody"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script src="/admin.js"></script>
+  </body>
+</html>

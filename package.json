@@ -1,0 +1,15 @@
+{
+  "name": "wechat-vote-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lightweight WeChat mini program voting system with admin console.",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "check": "node --check server/index.js && node --check server/public/admin.js",
+    "health": "node -e \"fetch('http://localhost:'+(process.env.PORT||3000)+'/healthz').then(r=>r.json()).then(console.log)\""
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

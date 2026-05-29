@@ -1,0 +1,49 @@
+<view class="page">
+  <view class="paper">
+    <view class="masthead">
+      <text class="brand">VOTE ARCHIVE</text>
+      <text class="title">往期 VOTE</text>
+    </view>
+
+    <view class="search">
+      <input value="{{keyword}}" placeholder="搜索每期 VOTE 标题" confirm-type="search" bindinput="onKeywordInput" bindconfirm="loadVotes"></input>
+      <button class="search-btn" bindtap="loadVotes">搜索</button>
+    </view>
+
+    <view wx:if="{{loading}}" class="state">正在翻阅档案...</view>
+    <view wx:elif="{{votes.length === 0}}" class="state">没有找到对应 VOTE</view>
+
+    <view wx:else class="vote-list">
+      <view wx:for="{{votes}}" wx:key="id" class="vote-card" bindtap="goVote" data-id="{{item.id}}">
+        <view class="vote-head">
+          <text class="vote-title">{{item.title}}</text>
+          <text class="badge {{item.status === 'active' ? 'active' : ''}}">{{item.status === 'active' ? '进行中' : '已停用'}}</text>
+        </view>
+        <view class="vote-images">
+          <image mode="aspectFill" src="{{item.imageA}}"></image>
+          <image mode="aspectFill" src="{{item.imageB}}"></image>
+        </view>
+        <view class="result-head">
+          <text>{{item.optionA.percent}}%</text>
+          <text>票数对比</text>
+          <text>{{item.optionB.percent}}%</text>
+        </view>
+        <view class="bar">
+          <view class="bar-a" style="width: {{item.optionA.percent}}%"></view>
+          <view class="bar-b" style="width: {{item.optionB.percent}}%"></view>
+        </view>
+        <view class="vote-counts">
+          <text>{{item.optionA.name}}：{{item.optionA.count}} 票</text>
+          <text>总票数：{{item.total}} 票</text>
+          <text>{{item.optionB.name}}：{{item.optionB.count}} 票</text>
+        </view>
+        <view class="detail">
+          <text>{{item.optionA.name}}：{{item.optionA.count}} 票</text>
+          <text>{{item.optionB.name}}：{{item.optionB.count}} 票</text>
+          <text wx:if="{{item.hasVoted}}">你选择了：{{item.userChoice}}</text>
+          <text class="hint">点击进入本期 VOTE</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

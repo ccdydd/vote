@@ -1,0 +1,9 @@
+node_modules
+target
+dist
+unpackage
+.env
+.env.deploy
+.git
+server/data/vote-db.json
+server/uploads/*

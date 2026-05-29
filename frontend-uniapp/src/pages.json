@@ -1,0 +1,24 @@
+{
+  "pages": [
+    {
+      "path": "pages/vote/vote",
+      "style": {
+        "navigationBarTitleText": "VOTE",
+        "navigationBarBackgroundColor": "#f2e4c8",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/history/history",
+      "style": {
+        "navigationBarTitleText": "往期 VOTE",
+        "navigationBarBackgroundColor": "#f2e4c8",
+        "navigationBarTextStyle": "black"
+      }
+    }
+  ],
+  "globalStyle": {
+    "backgroundColor": "#ead8b8",
+    "navigationBarTitleText": "VOTE"
+  }
+}

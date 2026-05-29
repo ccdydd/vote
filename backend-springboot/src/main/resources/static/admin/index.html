@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VOTE 后台管理</title>
+    <link rel="stylesheet" href="/admin/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Vote Admin</p>
+        <h1>VOTE 后台管理</h1>
+      </div>
+      <button id="refreshBtn" class="ghost">刷新</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>新建 VOTE</h2>
+          <span>新建不会自动覆盖首页，需手动点展示到前端</span>
+        </div>
+        <form id="createForm" class="form">
+          <label>标题<input name="title" required placeholder="例如：你更喜欢哪一个？"></label>
+          <div class="grid">
+            <label>选项一名称<input name="optionAName" required></label>
+            <label>选项二名称<input name="optionBName" required></label>
+          </div>
+          <div class="grid">
+            <label>选项一图片<input name="optionAFile" type="file" accept="image/*"></label>
+            <label>选项二图片<input name="optionBFile" type="file" accept="image/*"></label>
+          </div>
+          <div class="grid">
+            <label>开始时间<input name="startTime" type="datetime-local"></label>
+            <label>结束时间<input name="endTime" type="datetime-local"></label>
+          </div>
+          <label class="switch"><input name="enabled" type="checkbox" checked><span>启用</span></label>
+          <button type="submit">发布</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>VOTE 列表</h2>
+          <span id="summary">0 个 VOTE</span>
+        </div>
+        <div id="topicList" class="topic-list"></div>
+      </section>
+    </main>
+
+    <div id="resultModal" class="modal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="resultTitle">投票结果</h2>
+          <button id="closeResultBtn" class="ghost">关闭</button>
+        </div>
+        <div id="resultBody"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="/admin/admin.js"></script>
+  </body>
+</html>

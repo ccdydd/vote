@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/vote/vote",
+    "pages/history/history"
+  ],
+  "window": {
+    "navigationBarTitleText": "VOTE",
+    "navigationBarBackgroundColor": "#f2e4c8",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#ead8b8"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
